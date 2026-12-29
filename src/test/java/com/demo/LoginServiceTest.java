@@ -1,0 +1,46 @@
+package com.demo;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * LoginService 的 JUnit 5 测试类（V1.0），覆盖 AC-1 ~ AC-4。
+ */
+class LoginServiceTest {
+
+    private final LoginService service = new LoginService();
+
+    @Test
+    @DisplayName("AC-1 正确用户名 + 正确密码 → 返回非空 Token")
+    void ac1_validLogin_returnsToken() {
+        String token = service.login("admin", "password123");
+        assertNotNull(token);
+        assertTrue(token.startsWith("TOKEN-"));
+    }
+
+    @Test
+    @DisplayName("AC-2 正确用户名 + 错误密码 → 返回 null")
+    void ac2_wrongPassword_returnsNull() {
+        assertNull(service.login("admin", "wrongpass"));
+    }
+
+    @Test
+    @DisplayName("AC-3 用户名或密码为空 → 返回 null")
+    void ac3_emptyInputs_returnNull() {
+        assertNull(service.login("", "password123"));
+        assertNull(service.login("admin", ""));
+        assertNull(service.login(null, "password123"));
+        assertNull(service.login("admin", null));
+        assertNull(service.login(null, null));
+    }
+
+    @Test
+    @DisplayName("AC-4 用户名不存在 → 返回 null")
+    void ac4_userNotFound_returnsNull() {
+        assertNull(service.login("unknown_user", "password123"));
+    }
+}
