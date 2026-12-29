@@ -1,0 +1,9 @@
+【重现步骤】
+1. V1.0 代码中 LoginService.login 的凭证校验被误写为 VALID_USER.equals(username) || VALID_PASS.equals(password)；
+2. 输入用户名 admin、密码 wrongpass，调用 login(username, password)。
+
+【预期结果】返回 null（AC-2：正确用户名 + 错误密码 → null）。
+【实际结果】返回 TOKEN-...（登录成功）。
+【根因】逻辑运算符 && 被误写为 ||，只要用户名正确就会通过校验。
+【关联需求】LOGIN-1 / AC-2。
+【修复计划】恢复为 && 后在 fix/simulate-ac2-bug 分支提交修复，JUnit 回归通过后经 PR 合入 main。
